@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing de pendientes</title>
+<meta name="claude:search" content="Landing page en español que enseña pendientes hechos a mano. Se puede filtrar la colección por tipo, abrir cada par en grande y ver cómo queda puesto en un perfil dibujado. Fondos planos rosa, blanco, vino y amarillo con pendientes ilustrados que cuelgan de una barra y se balancean. Catálogo, escaparate, bisutería, joyería artesanal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--rosa:#f4b4c6;--vino:#43102a;--vino2:#74203f;--tomate:#e5432b;--maiz:#f8cf4f;--laton:#b98423;--lado:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--vino);font:400 18px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:700;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,64px)}
+a{color:inherit}
+svg{display:block;overflow:visible}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--tomate);outline-offset:4px;border-radius:6px}
+.pieza{filter:drop-shadow(7px 10px 5px rgb(67 16 42/.2))}
+.cuelga{transform-box:view-box;transform-origin:83px 20px}
+
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:20px;height:80px;padding-inline:var(--lado);font-weight:500}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header nav{display:flex;gap:clamp(16px,3vw,36px)}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.marca{font-weight:700;font-size:21px}
+
+.portada{position:relative;background:var(--rosa);height:100svh;min-height:620px;max-height:1050px;overflow:hidden}
+.barra{height:7px;background:linear-gradient(#e9c069,var(--laton) 60%,#8c5f12)}
+.portada .barra{position:absolute;inset:92px 0 auto}
+.percha{position:absolute;inset:0;--h:min(66svh,690px)}
+.percha svg{position:absolute;height:calc(var(--h)*var(--e));width:auto;top:calc(94px - var(--h)*var(--e)*.046);left:var(--x)}
+.titular{position:absolute;left:var(--lado);bottom:clamp(28px,6svh,64px);z-index:2;display:grid;gap:26px;justify-items:start}
+h1{font-size:clamp(42px,6.6vw,104px);max-width:11ch}
+.boton{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:27px;background:var(--vino);color:#fff;font-weight:500;text-decoration:none;transition:background .2s}
+.boton:hover{background:var(--tomate)}
+
+.coleccion{padding:clamp(64px,9vw,130px) 0 clamp(50px,7vw,100px)}
+.cabeza{padding-inline:var(--lado);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(36px,5vw,64px)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:46px;padding:0 20px;border-radius:23px;background:#fbe6ec;font-weight:500}
+.filtros button:hover{background:var(--rosa)}
+.filtros [aria-pressed=true]{background:var(--vino);color:#fff}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:clamp(40px,5vw,72px)}
+.lista li{position:relative}
+.lista button{display:block;width:100%;text-align:center;padding-bottom:8px}
+.lista svg,.lista img{width:100%;height:auto;aspect-ratio:520/420;margin-top:calc(-3.85% - 5px)}
+.lista{overflow-x:clip}
+.lista li:last-child .barra{width:300vw}
+.lista img{object-fit:cover;margin:0}
+.lista strong{display:block;font-size:24px;line-height:1.2;margin-top:14px}
+.lista button:hover strong{text-decoration:underline;text-underline-offset:5px}
+.nota{padding:clamp(36px,4vw,56px) var(--lado) 0;font-size:16px;color:#7b4a5f}
+
+.puestos{background:var(--vino);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch;overflow:hidden}
+.puestos figure{margin:0;position:relative;height:clamp(560px,58vw,860px)}
+.puestos figure svg{width:100%;height:100%;overflow:hidden}
+.puestos .panel{padding:clamp(56px,7vw,110px) var(--lado) clamp(56px,7vw,110px) clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.actual{font-size:20px;min-height:1.5em;color:#ffd9e3}
+.probador{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:440px}
+.probador button{border-radius:18px;background:var(--vino2);padding:12px 6px 12px;font-size:16px;font-weight:500}
+.probador button:hover{background:#8f2b50}
+.probador [aria-pressed=true]{background:var(--rosa);color:var(--vino)}
+.probador svg{height:84px;width:100%;margin-bottom:6px}
+
+.detalle{background:var(--maiz);position:relative;height:clamp(440px,48vw,760px);overflow:hidden}
+.detalle svg{position:absolute;width:64%;height:auto;top:-3vw;right:-2%}
+.detalle div{position:absolute;left:var(--lado);bottom:clamp(40px,6vw,90px);width:min(32vw,480px);display:grid;gap:20px}
+.detalle p,.persona p{font-size:20px;max-width:34ch}
+
+.persona{background:var(--rosa);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(64px,8vw,120px) var(--lado)}
+.persona div{display:grid;gap:22px;justify-items:start}
+.persona svg{width:100%;height:auto}
+
+footer{background:var(--vino);color:#fff;padding:44px var(--lado);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+dialog{border:0;padding:0;width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);border-radius:28px;background:var(--rosa);color:var(--vino);overflow:auto}
+dialog::backdrop{background:rgb(67 16 42/.72)}
+.ficha{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);min-height:min(660px,calc(100dvh - 32px))}
+.ficha .vista{padding:0 10px 30px}
+.ficha .vista svg,.ficha .vista img{width:100%;height:auto;aspect-ratio:520/420;margin-top:calc(-3.85% - 5px)}
+.ficha .vista img{object-fit:contain;margin:0}
+.ficha .texto{background:#fff;padding:28px 32px 32px;display:flex;flex-direction:column;gap:16px}
+.ficha h3{font-size:clamp(34px,4vw,52px);line-height:1.05;margin-top:auto}
+.ficha .cerrar{position:relative;z-index:1;align-self:end;min-height:44px;padding:0 18px;border-radius:22px;background:#fbe6ec;font-weight:500}
+.pasar{display:flex;gap:10px;margin-top:auto}
+.pasar button{flex:1;min-height:50px;border-radius:25px;background:var(--vino);color:#fff;font-weight:500}
+.pasar button:hover{background:var(--tomate)}
+
+@media(hover:hover){.lista button:hover .cuelga{animation:vaiven 1.5s ease-out}.lista button:hover g+g .cuelga{animation-delay:.07s}}
+@keyframes vaiven{0%,100%{rotate:0deg}18%{rotate:7deg}42%{rotate:-5deg}64%{rotate:3deg}84%{rotate:-1.2deg}}
+@media(max-width:760px){
+ header{height:68px}
+ .solo-ancho{display:none!important}
+ .portada .barra{inset:76px 0 auto}
+ .percha{--h:min(52svh,430px)}
+ .percha svg{top:calc(78px - var(--h)*var(--e)*.046);left:var(--xm)}
+ .percha .extra{display:none}
+ .lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .puestos{grid-template-columns:minmax(0,1fr)}
+ .puestos figure{height:118vw;order:2}
+ .puestos .panel{padding:64px var(--lado) 32px}
+ .probador{gap:8px;max-width:none}
+ .detalle{height:auto;padding:64px var(--lado) 24px}
+ .detalle div{position:static;width:auto}
+ .detalle svg{position:static;width:150%;height:auto;margin:12px 0 0 -25%}
+ .persona{grid-template-columns:minmax(0,1fr)}
+ .ficha{grid-template-columns:minmax(0,1fr)}
+ .ficha .texto{padding:20px 22px 24px}
+ .ficha h3{margin-top:-52px;padding-right:110px;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cuelga{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="luz" cx=".3" cy=".22" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#43102a" stop-opacity=".3"/></radialGradient>
+ <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58a"/><stop offset=".5" stop-color="#cf9a35"/><stop offset="1" stop-color="#8f6114"/></linearGradient>
+</defs></svg>
+
+<header>
+ <a class="marca" href="#inicio">Nombre de la marca</a>
+ <nav aria-label="Principal"><a href="#pendientes">Pendientes</a><a class="solo-ancho" href="#puestos">Cómo quedan</a><a class="solo-ancho" href="#taller">Quién los hace</a></nav>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+ <div class="barra"></div>
+ <div class="percha" id="percha" role="img" aria-label="Pendientes de colores colgados de una barra de latón"></div>
+ <div class="titular"><h1>Pendientes hechos a mano</h1><a class="boton" href="#pendientes">Ver los pendientes</a></div>
+</section>
+
+<section class="coleccion" id="pendientes">
+ <div class="cabeza"><h2>Todos los pares</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar pendientes"></div></div>
+ <ul class="lista" id="lista"></ul>
+ <p class="nota">Modelos, nombres y medidas de muestra. Aquí irán las fotos de los pendientes reales.</p>
+</section>
+
+<section class="puestos" id="puestos">
+ <figure><svg id="perfil" viewBox="60 40 740 760" preserveAspectRatio="xMidYMid slice" role="img"></svg></figure>
+ <div class="panel"><h2>Mira cómo quedan puestos</h2><p class="actual" id="actual" aria-live="polite"></p><div class="probador" id="probador" role="group" aria-label="Elige un par"></div></div>
+</section>
+
+<section class="detalle">
+ <div><h2>Se parecen, pero no son idénticos</h2><p>Cada pendiente se hace a mano. Por eso los dos de un mismo par tienen pequeñas diferencias.</p></div>
+ <span id="gemelos"></span>
+</section>
+
+<section class="persona" id="taller">
+ <div><h2>Detrás hay una sola persona</h2><p>Todos los pendientes que ves aquí salen de las mismas manos.</p><a class="boton" href="#pendientes">Volver a los pendientes</a></div>
+ <svg id="mesa" viewBox="0 0 760 540" role="img" aria-label="Mesa de trabajo con unos alicates, ganchos y piezas sueltas"></svg>
+</section>
+</main>
+
+<footer><strong>Nombre de la marca</strong><span>Pendientes hechos a mano</span><a href="#inicio">Volver arriba</a></footer>
+
+<dialog id="ficha" aria-labelledby="f-nombre"><div class="ficha">
+ <div class="vista" id="f-vista"></div>
+ <div class="texto"><button class="cerrar" id="f-cerrar">Cerrar</button><h3 id="f-nombre"></h3><p id="f-texto"></p><p id="f-largo"></p><div class="pasar"><button id="f-antes">Anterior</button><button id="f-luego">Siguiente</button></div></div>
+</div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C={tomate:'#e5432b',rosa:'#f08fab',azul:'#2c49c8',maiz:'#f8cf4f',vino:'#74203f',verde:'#1f7a55',nata:'#fff1e4',cielo:'#9cc7ee'};
+
+// --- Dibujo de las piezas (lienzo de 200 x 420, el gancho cuelga del punto 83,20) ---
+const vol=(forma,color)=>`<${forma} fill="${color}"/><${forma} fill="url(#luz)"/>`;
+const bola=(x,y,r,c)=>vol(`circle cx="${x}" cy="${y}" r="${r}"`,c);
+const aro=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="url(#oro)" stroke-width="3"/>`;
+const gancho='<path d="M100 74V37A17 17 0 0 0 66 37V68" fill="none" stroke="#b98423" stroke-width="4.5" stroke-linecap="round"/><path d="M98.500 60V37A15.500 15.500 0 0 0 72 27" fill="none" stroke="#f3d58a" stroke-width="1.400"/>';
+const petalos=(x,y,n,d,rx,ry,c,giro=0)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${giro+i*360/n} ${x} ${y})">${vol(`ellipse cx="${x}" cy="${y-d}" rx="${rx}" ry="${ry}"`,c)}</g>`).join('');
+const motas=(lista,c)=>lista.map(([x,y,r,g])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.62}" fill="${c}" transform="rotate(${g} ${x} ${y})"/>`).join('');
+const rosca=(x,y,r,g,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${g}"/><path d="M${x-r} ${y}A${r} ${r} 0 0 1 ${x} ${y-r}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="${g*.16}" stroke-linecap="round" transform="rotate(-8 ${x} ${y})"/><path d="M${x+r+g*.22} ${y}A${r+g*.22} ${r+g*.22} 0 0 1 ${x} ${y+r+g*.22}" fill="none" stroke="#43102a" stroke-opacity=".2" stroke-width="${g*.5}"/>`;
+
+/* COLECCIÓN. Para usar una foto real, pon su ruta en `foto` (por ejemplo foto:'fotos/marea.jpg').
+   tipo: Largos | Cortos | Aros.  largo: centímetros.  fin: dónde acaba el dibujo. */
+const piezas=[
+ {nombre:'Marea',tipo:'Largos',largo:7,fin:392,foto:'',texto:'Tres discos que bajan de menor a mayor.',
+  dibujo:gancho+aro(100,80)+bola(100,114,29,C.maiz)+aro(100,149)+bola(100,198,43,C.rosa)+aro(100,247)+bola(100,322,70,C.tomate)},
+ {nombre:'Margarita',tipo:'Cortos',largo:4.5,fin:262,foto:'',texto:'Una flor abierta con el centro amarillo.',
+  dibujo:gancho+aro(100,80)+petalos(100,172,8,53,22,37,C.nata)+bola(100,172,28,C.maiz)+motas([[92,164,3,0],[104,160,3,0],[110,174,3,0],[96,180,3,0],[106,186,3,0]],'#d79a1d')},
+ {nombre:'Rosquilla',tipo:'Aros',largo:5,fin:300,foto:'',texto:'Un aro grueso colgado de otro más fino.',
+  dibujo:gancho+aro(100,86,12)+rosca(100,198,72,50,C.azul)},
+ {nombre:'Lluvia',tipo:'Largos',largo:6.5,fin:352,foto:'',texto:'Una gota grande con motas de colores.',
+  dibujo:gancho+aro(100,80)+vol('path d="M100 86C116 150 176 206 176 274A76 78 0 0 1 24 274C24 206 84 150 100 86Z"',C.cielo)+motas([[84,190,9,30],[128,214,8,-20],[62,250,10,60],[112,262,9,10],[150,272,8,80],[82,306,10,-30],[128,318,9,40]],C.tomate)+motas([[104,156,6,70],[100,226,7,-40],[140,240,6,30],[52,284,7,20],[106,336,7,0],[150,304,6,-50]],C.vino)},
+ {nombre:'Arco',tipo:'Cortos',largo:4,fin:250,foto:'',texto:'Cuatro arcos de color, uno dentro de otro.',
+  dibujo:gancho+aro(100,80)+[[82,C.tomate],[62,C.maiz],[42,C.rosa],[22,C.azul]].map(([r,c])=>vol(`path d="M${100-r} 250V${168}A${r} ${r} 0 0 1 ${100+r} 168V250Z"`,c)).join('')},
+ {nombre:'Cuentas',tipo:'Aros',largo:6,fin:283,foto:'',texto:'Un aro fino con siete cuentas de colores.',
+  dibujo:gancho+aro(100,82,8)+'<circle cx="100" cy="178" r="84" fill="none" stroke="url(#oro)" stroke-width="5"/>'+[-62,-41,-20,0,20,41,62].map((a,i)=>{const t=a*Math.PI/180;return bola(100+84*Math.sin(t),178+84*Math.cos(t),[11,13,15,18,15,13,11][i],[C.rosa,C.vino,C.tomate,C.maiz,C.tomate,C.vino,C.rosa][i])}).join('')},
+ {nombre:'Hoja',tipo:'Largos',largo:7.5,fin:396,foto:'',texto:'Una hoja larga con los nervios marcados.',
+  dibujo:gancho+aro(100,80)+vol('path d="M100 86C164 140 182 250 100 396C18 250 36 140 100 86Z"',C.verde)+'<g fill="none" stroke="#bfe0c4" stroke-width="3.500" stroke-linecap="round"><path d="M100 106V376"/><path d="M100 168L70 142M100 168L130 142M100 214L56 178M100 214L144 178M100 262L52 222M100 262L148 222M100 308L64 272M100 308L136 272"/></g>'},
+ {nombre:'Luna',tipo:'Cortos',largo:4.5,fin:264,foto:'',texto:'Media luna con una cuenta suelta en el hueco.',
+  dibujo:gancho+aro(100,84,9)+vol('path d="M100 92A86 86 0 1 0 184 200A66 66 0 1 1 100 92Z"',C.maiz)+'<path d="M112 98V148" stroke="#b98423" stroke-width="2.500"/>'+bola(112,168,20,C.vino)},
+ {nombre:'Damero',tipo:'Largos',largo:6.5,fin:360,foto:'',texto:'Cuadros alternos sobre una pieza alargada.',
+  dibujo:gancho+aro(100,82)+'<rect x="40" y="90" width="120" height="270" rx="26" fill="#fff1e4"/>'+Array.from({length:9*4},(_,i)=>{const f=i/4|0,c=i%4;return (f+c)%2?'':`<path d="${f==0&&c==0?'M66 90H70V120H40V116A26 26 0 0 1 66 90Z':f==8&&c==0?'M40 330H70V360H66A26 26 0 0 1 40 334Z':`M${40+c*30} ${90+f*30}h30v30h-30Z`}" fill="${C.rosa}"/>`}).join('')+'<rect x="40" y="90" width="120" height="270" rx="26" fill="url(#luz)"/>'}
+];
+
+const uno=p=>`<g class="cuelga">${p.dibujo}</g>`;
+const par=p=>p.foto?`<img src="${p.foto}" alt="Pendientes ${p.nombre}">`:
+ `<svg class="pieza" viewBox="-40 0 520 420" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><g transform="translate(22 0)">${uno(p)}</g><g transform="translate(218 0)">${uno(p)}</g></svg>`;
+const cm=n=>String(n).replace('.',',')+' cm';
+
+// --- Portada: pendientes colgados que se balancean al pasar por encima ---
+const colgados=[[3,.6,'8%','-8%'],[1,.78,'27%','',1],[0,1.08,'43%','18%'],[6,.94,'62%','',1],[5,.82,'78%','63%']];
+$('percha').innerHTML=colgados.map(([i,e,x,xm,extra])=>`<svg class="pieza${extra?' extra':''}" viewBox="0 0 200 420" style="--e:${e};--x:${x};--xm:${xm||0}" aria-hidden="true">${uno(piezas[i])}</svg>`).join('');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const p=[...$('percha').children].map((svg,i)=>({svg,g:svg.firstElementChild,a:[5,-4,6,-5,4][i],v:0,k:30/(.6+colgados[i][1])}));
+ let vivo=false,antes=0,ux=null;
+ const paso=t=>{
+  const d=Math.min((t-antes)/1000,.033);antes=t;let mueve=false;
+  for(const o of p){o.v+=(-o.k*o.a-1.1*o.v)*d;o.a+=o.v*d;if(Math.abs(o.a)+Math.abs(o.v)>.05)mueve=true;else o.a=o.v=0;o.g.style.rotate=o.a.toFixed(2)+'deg'}
+  vivo=mueve;if(mueve)requestAnimationFrame(paso);
+ };
+ const arranca=()=>{if(!vivo){vivo=true;antes=performance.now();requestAnimationFrame(paso)}};
+ document.querySelector('.portada').addEventListener('pointermove',e=>{
+  const dx=ux===null?0:e.clientX-ux;ux=e.clientX;
+  for(const o of p){const r=o.svg.getBoundingClientRect();if(e.clientX>r.left&&e.clientX<r.right&&e.clientY<r.bottom)o.v=Math.max(-60,Math.min(60,o.v-dx*1.6))}
+  arranca();
+ });
+ arranca();
+}
+
+// --- Colección y filtros ---
+let filtro='Todos';
+const visibles=()=>piezas.filter(p=>filtro==='Todos'||p.tipo===filtro);
+const pintaLista=()=>{$('lista').innerHTML=visibles().map(p=>`<li><div class="barra"></div><button data-i="${piezas.indexOf(p)}" aria-label="Ver ${p.nombre} en grande">${par(p)}<strong>${p.nombre}</strong></button></li>`).join('')};
+$('filtros').innerHTML=['Todos','Largos','Cortos','Aros'].map(t=>`<button aria-pressed="${t===filtro}">${t}</button>`).join('');
+$('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.textContent;for(const x of $('filtros').children)x.setAttribute('aria-pressed',x===b);pintaLista()});
+pintaLista();
+
+// --- Ficha en grande ---
+let abierta=0;
+const pintaFicha=()=>{const p=piezas[abierta];$('f-vista').innerHTML=(p.foto?'':'<div class="barra" style="margin-inline:-10px"></div>')+par(p);$('f-nombre').textContent=p.nombre;$('f-texto').textContent=p.texto;$('f-largo').textContent='Largo: '+cm(p.largo)};
+const mueve=n=>{const v=visibles();abierta=piezas.indexOf(v[(v.indexOf(piezas[abierta])+n+v.length)%v.length]);pintaFicha()};
+$('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;abierta=+b.dataset.i;pintaFicha();$('ficha').showModal()});
+$('f-cerrar').onclick=()=>$('ficha').close();
+$('f-antes').onclick=()=>mueve(-1);
+$('f-luego').onclick=()=>mueve(1);
+$('ficha').addEventListener('click',e=>{if(e.target===$('ficha'))$('ficha').close()});
+$('ficha').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mueve(-1);if(e.key==='ArrowRight')mueve(1)});
+
+// --- Puestos: perfil a escala (30 unidades = 1 cm) ---
+const perfil=`
+ <path d="M240 -20C190 40 176 120 184 190C188 222 186 236 180 254C166 300 138 340 120 370C112 386 126 398 150 402C160 405 160 414 153 424C136 434 132 448 146 458C152 462 152 467 146 473C138 486 146 498 159 505C167 513 160 524 156 542C154 582 190 608 238 606C270 606 296 608 312 616C326 690 306 760 262 830H720C668 760 650 660 656 520V-20Z" fill="#f4b4c6"/>
+ <path d="M238 606C320 602 420 556 468 440C462 560 400 640 318 652C318 638 316 626 312 616C296 608 270 606 238 606Z" fill="#dc8da6"/>
+ <path d="M196 206C216 190 246 188 270 202" fill="none" stroke="#74203f" stroke-width="9" stroke-linecap="round"/>
+ <path d="M206 258C224 272 246 272 262 258" fill="none" stroke="#74203f" stroke-width="6" stroke-linecap="round"/>
+ <path d="M146 460C166 464 184 460 198 450" fill="none" stroke="#a8385c" stroke-width="5" stroke-linecap="round"/>
+ <path d="M200 -40C260 20 330 60 392 110C436 150 446 200 444 262C470 226 530 226 552 270C566 330 556 392 566 440C590 500 630 530 668 560C760 540 850 420 850 220C850 60 780 -40 700 -60Z" fill="#e5432b"/>
+ <path d="M400 96C520 110 640 190 676 540M470 60C620 90 740 220 716 520M560 20C720 80 800 240 764 470" fill="none" stroke="#b52c1b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M448 330C430 262 462 226 504 228C552 230 566 282 548 330C538 358 524 366 518 392C512 420 494 434 476 426C456 418 456 380 448 330Z" fill="#f4b4c6"/>
+ <path d="M464 312C452 268 476 246 504 248C536 250 544 284 530 318C520 342 506 348 502 374M484 330C478 298 490 280 506 284C518 290 512 310 500 322" fill="none" stroke="#c96a88" stroke-width="6" stroke-linecap="round"/>`;
+let puesto=0;
+const pintaPuesto=()=>{
+ const p=piezas[puesto],e=p.largo*30/(p.fin-20);
+ $('perfil').innerHTML=perfil+`<g class="pieza" transform="translate(${482-83*e} ${412-20*e}) scale(${e})">${uno(p)}</g>`;
+ $('perfil').setAttribute('aria-label',`Perfil de una persona con el pendiente ${p.nombre} puesto`);
+ $('actual').textContent=`${p.nombre}, ${cm(p.largo)} de largo`;
+ for(const b of $('probador').children)b.setAttribute('aria-pressed',+b.dataset.i===puesto);
+};
+$('probador').innerHTML=[0,1,2,3,5,6].map(i=>`<button data-i="${i}"><svg viewBox="0 0 200 420" aria-hidden="true">${piezas[i].dibujo}</svg>${piezas[i].nombre}</button>`).join('');
+$('probador').addEventListener('click',e=>{const b=e.target.closest('button');if(b){puesto=+b.dataset.i;pintaPuesto()}});
+pintaPuesto();
+
+// --- Detalle: dos margaritas parecidas, no idénticas ---
+const flor=(n,giro,ry,cx)=>gancho+aro(100,80)+petalos(100,172,n,53,22,ry,C.nata,giro)+bola(cx,172,28,C.tomate)+motas([[92,164,3,0],[104,160,3,0],[110,174,3,0],[96,180,3,0],[106,186,3,0]],'#a92815');
+$('gemelos').innerHTML=`<svg class="pieza" viewBox="0 0 400 300" role="img" aria-label="Dos pendientes de flor muy ampliados con pequeñas diferencias entre los pétalos">${flor(8,0,37,100)}<g transform="translate(190 14) rotate(3 100 20)">${flor(8,13,35,103)}</g></svg>`;
+
+// --- Mesa de trabajo ---
+const suelto=(i,x,y,e,g)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${e})"><g transform="translate(-100 -200)">${piezas[i].dibujo}</g></g>`;
+$('mesa').innerHTML=`<rect width="760" height="540" rx="28" fill="#74203f"/>
+ <g class="pieza"><g transform="translate(250 270) rotate(-32)">
+  <path d="M-12 -40C-16 -100 -14 -140 -5 -170C-1 -178 0 -176 0 -168V-30Z" fill="#c9ccd6"/><path d="M12 -40C16 -100 14 -140 5 -170C1 -178 0 -176 0 -168V-30Z" fill="#9a9fae"/>
+  <path d="M-16 -14C-54 40 -62 130 -44 214C-40 230 -20 228 -20 212C-30 130 -20 60 12 10Z" fill="#2c49c8"/><path d="M16 -14C54 40 62 130 44 214C40 230 20 228 20 212C30 130 20 60 -12 10Z" fill="#2c49c8"/>
+  <path d="M-36 40C-48 90 -50 150 -40 206M36 40C48 90 50 150 40 206" fill="none" stroke="#7f95ee" stroke-width="4" stroke-linecap="round"/>
+  <circle r="27" cy="-14" fill="#b4b8c5"/><circle r="8" cy="-14" fill="#6f7485"/></g></g>
+ <g class="pieza">${suelto(0,585,215,.86,14)}</g>
+ <g class="pieza">${bola(80,90,34,C.maiz)}${bola(150,62,20,C.rosa)}${bola(74,164,16,C.tomate)}${bola(420,440,38,C.rosa)}${bola(500,476,22,C.maiz)}${bola(372,494,14,C.cielo)}${vol('path d="M600 500A66 66 0 0 1 732 500Z"',C.cielo)}</g>
+ <g class="pieza" fill="none" stroke="#e9c069" stroke-width="5" stroke-linecap="round">${[[345,70,20],[405,120,-35],[440,58,70],[80,440,-15],[140,480,40]].map(([x,y,g])=>`<path transform="translate(${x} ${y}) rotate(${g})" d="M17 32V0A17 17 0 0 0 -17 0V28"/>`).join('')}<circle cx="70" cy="370" r="10"/><circle cx="104" cy="352" r="10"/><circle cx="84" cy="400" r="7"/></g>`;
+}
+</script>
+</body>
+</html>
