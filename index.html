@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Landing de pendientes</title>
-<meta name="claude:search" content="Landing page en español que enseña pendientes hechos a mano. Se puede filtrar la colección por color, abrir la foto de cada par en grande y ver cómo queda puesto en un perfil dibujado. Fondos planos rosa, blanco, vino y amarillo con fotos de pendientes reales; los de la portada cuelgan de una barra y se balancean. Catálogo, escaparate, bisutería, joyería artesanal.">
+<meta name="claude:search" content="Landing page en español que enseña pendientes hechos a mano. Se puede filtrar la colección por color, abrir cada par en grande y ver cómo queda puesto en un perfil dibujado. Fondos planos rosa, blanco, vino y amarillo con pendientes ilustrados a partir de piezas reales que cuelgan de una barra y se balancean. Catálogo, escaparate, bisutería, joyería artesanal.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--rosa:#f4b4c6;--vino:#43102a;--vino2:#74203f;--tomate:#e5432b;--maiz:#f8cf4f;--laton:#b98423;--lado:clamp(20px,5vw,72px)}
@@ -43,12 +43,15 @@ h1{font-size:clamp(42px,6.6vw,104px);max-width:11ch}
 .filtros button{min-height:46px;padding:0 20px;border-radius:23px;background:#fbe6ec;font-weight:500}
 .filtros button:hover{background:var(--rosa)}
 .filtros [aria-pressed=true]{background:var(--vino);color:#fff}
-.lista{list-style:none;margin:0;padding:0 var(--lado);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,3.4vw,52px) clamp(14px,1.8vw,28px)}
-.lista button{display:block;width:100%;text-align:center;padding-bottom:8px}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:clamp(40px,5vw,72px)}
 .lista li{position:relative}
-.lista img{display:block;width:100%;height:auto;border-radius:18px}
-.lista strong{display:block;font-size:clamp(19px,1.7vw,24px);line-height:1.2;margin-top:14px}
+.lista button{display:block;width:100%;text-align:center;padding-bottom:8px}
+.lista svg{width:100%;height:auto;aspect-ratio:520/450;margin-top:calc(-3.85% - 5px)}
+.lista{overflow-x:clip}
+.lista li:last-child .barra{width:300vw}
+.lista strong{display:block;font-size:clamp(18px,1.7vw,24px);line-height:1.2;margin-top:14px}
 .lista button:hover strong{text-decoration:underline;text-underline-offset:5px}
+.nota{padding:clamp(36px,4vw,56px) var(--lado) 0;font-size:16px;color:#7b4a5f}
 
 .puestos{background:var(--vino);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch;overflow:hidden}
 .puestos figure{margin:0;position:relative;height:clamp(560px,58vw,860px)}
@@ -59,12 +62,12 @@ h1{font-size:clamp(42px,6.6vw,104px);max-width:11ch}
 .probador button{border-radius:18px;background:var(--vino2);padding:12px 6px 12px;font-size:16px;font-weight:500}
 .probador button:hover{background:#8f2b50}
 .probador [aria-pressed=true]{background:var(--rosa);color:var(--vino)}
-.probador img{display:block;height:84px;width:100%;object-fit:contain;margin-bottom:8px}
+.probador svg{height:92px;width:100%;margin-bottom:6px}
 .aprox{font-size:16px;color:#ffd9e3}
 
-.detalle{background:var(--maiz);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(56px,6vw,96px) 0 clamp(56px,6vw,96px) var(--lado);overflow:hidden}
-.detalle img{display:block;width:100%;height:auto;border-radius:22px 0 0 22px}
-.detalle div{display:grid;gap:20px}
+.detalle{background:var(--maiz);position:relative;height:clamp(440px,48vw,760px);overflow:hidden}
+.detalle svg{position:absolute;width:64%;height:auto;top:-3vw;right:-2%}
+.detalle div{position:absolute;left:var(--lado);bottom:clamp(40px,6vw,90px);width:min(32vw,480px);display:grid;gap:20px}
 .detalle p,.persona p{font-size:20px;max-width:34ch}
 
 .persona{background:var(--rosa);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(64px,8vw,120px) var(--lado)}
@@ -74,17 +77,20 @@ h1{font-size:clamp(42px,6.6vw,104px);max-width:11ch}
 footer{background:var(--vino);color:#fff;padding:44px var(--lado);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
-dialog{border:0;padding:0;width:min(900px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);border-radius:28px;background:var(--rosa);color:var(--vino);overflow:auto}
+dialog{border:0;padding:0;width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);border-radius:28px;background:var(--rosa);color:var(--vino);overflow:auto}
 dialog::backdrop{background:rgb(67 16 42/.72)}
-.ficha{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
-.ficha .vista img{display:block;width:100%;height:auto}
+.ficha{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);min-height:min(660px,calc(100dvh - 32px))}
+.ficha .vista{padding:0 10px 30px}
+.ficha .vista svg{width:100%;height:auto;aspect-ratio:520/450;margin-top:calc(-3.85% - 5px)}
 .ficha .texto{background:#fff;padding:28px 32px 32px;display:flex;flex-direction:column;gap:16px}
-.ficha h3{font-size:clamp(32px,3.2vw,42px);line-height:1.05;margin-top:auto}
+.ficha h3{font-size:clamp(34px,4vw,52px);line-height:1.05;margin-top:auto}
 .ficha .cerrar{position:relative;z-index:1;align-self:end;min-height:44px;padding:0 18px;border-radius:22px;background:#fbe6ec;font-weight:500}
 .pasar{display:flex;gap:10px;margin-top:auto}
 .pasar button{flex:1;min-height:50px;border-radius:25px;background:var(--vino);color:#fff;font-weight:500}
 .pasar button:hover{background:var(--tomate)}
 
+@media(hover:hover){.lista button:hover .cuelga{animation:vaiven 1.5s ease-out}.lista button:hover g+g .cuelga{animation-delay:.07s}}
+@keyframes vaiven{0%,100%{rotate:0deg}18%{rotate:7deg}42%{rotate:-5deg}64%{rotate:3deg}84%{rotate:-1.2deg}}
 @media(max-width:760px){
  header{height:68px}
  .solo-ancho{display:none!important}
@@ -97,22 +103,22 @@ dialog::backdrop{background:rgb(67 16 42/.72)}
  .puestos figure{height:118vw;order:2}
  .puestos .panel{padding:64px var(--lado) 32px}
  .probador{gap:8px;max-width:none}
- .detalle{grid-template-columns:minmax(0,1fr);padding:64px 0 0}
- .detalle div{padding-inline:var(--lado)}
- .detalle img{border-radius:0}
+ .detalle{height:auto;padding:64px var(--lado) 24px}
+ .detalle div{position:static;width:auto}
+ .detalle svg{position:static;width:150%;height:auto;margin:12px 0 0 -25%}
  .persona{grid-template-columns:minmax(0,1fr)}
  .ficha{grid-template-columns:minmax(0,1fr)}
  .ficha .texto{padding:20px 22px 24px}
  .ficha h3{margin-top:-52px;padding-right:110px;pointer-events:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cuelga{animation:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <radialGradient id="luz" cx=".3" cy=".22" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#43102a" stop-opacity=".3"/></radialGradient>
  <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58a"/><stop offset=".5" stop-color="#cf9a35"/><stop offset="1" stop-color="#8f6114"/></linearGradient>
-</defs></svg>
+<g id="moldes"></g></defs></svg>
 
 <header>
  <a class="marca" href="#inicio">Nombre de la marca</a>
@@ -129,7 +135,7 @@ dialog::backdrop{background:rgb(67 16 42/.72)}
 <section class="coleccion" id="pendientes">
  <div class="cabeza"><h2>Una selección de pares</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar pendientes"></div></div>
  <ul class="lista" id="lista"></ul>
- 
+ <p class="nota">Son dibujos hechos a partir de los pendientes reales. Los colores y los detalles pueden variar un poco.</p>
 </section>
 
 <section class="puestos" id="puestos">
@@ -139,7 +145,7 @@ dialog::backdrop{background:rgb(67 16 42/.72)}
 
 <section class="detalle">
  <div><h2>Se parecen, pero no son idénticos</h2><p>Cada pendiente se hace a mano. Por eso los dos de un mismo par tienen pequeñas diferencias.</p></div>
- <img src="fotos/coleccion.jpg" width="1475" height="771" loading="lazy" alt="La colección vista desde arriba: decenas de pares de colores ordenados sobre una mesa clara">
+ <span id="gemelos"></span>
 </section>
 
 <section class="persona" id="taller">
@@ -160,54 +166,139 @@ dialog::backdrop{background:rgb(67 16 42/.72)}
 const $=id=>document.getElementById(id);
 const C={tomate:'#e5432b',rosa:'#f08fab',maiz:'#f8cf4f',cielo:'#9cc7ee'};
 
-// --- Piezas dibujadas de la mesa de trabajo ---
+// --- Herramientas de dibujo ---
+// curva: une puntos "x,y" con una línea suave. Un punto con ! hace esquina.
+const curva=(txt,cerrada=true)=>{
+ const p=txt.trim().split(/\s+/).map(t=>({c:t.endsWith('!'),v:t.replace('!','').split(',').map(Number)})),n=p.length;
+ const q=i=>cerrada?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))],r=x=>+x.toFixed(2);
+ let d='M'+p[0].v;
+ for(let i=0;i<(cerrada?n:n-1);i++){
+  const [a,b,c,e]=[q(i-1),q(i),q(i+1),q(i+2)];
+  d+='C'+[0,1].map(k=>r(b.v[k]+(b.c?0:(c.v[k]-a.v[k])/6)))+' '+[0,1].map(k=>r(c.v[k]-(c.c?0:(e.v[k]-b.v[k])/6)))+' '+c.v;
+ }
+ return d+(cerrada?'Z':'');
+};
+const ovalo=(x,y,a,b=a)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${2*a} 0a${a} ${b} 0 1 0 ${-2*a} 0Z`;
+const mancha=(d,c,extra='')=>`<path d="${d}" fill="${c}" ${extra}/>`;
+const trazo=(d,c,g,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${g}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+// pasta: una pieza con volumen. `dentro` son los dibujos de color, recortados a su forma.
+const moldes=[];
+const pasta=(d,color,dentro='')=>{
+ if(dentro){moldes.push(d);dentro=`<g clip-path="url(#molde${moldes.length-1})">${dentro}</g>`}
+ return `<path d="${d}" fill="${color}" fill-rule="evenodd"/>${dentro}<path d="${d}" fill="url(#luz)" fill-rule="evenodd"/>`;
+};
 const vol=(forma,color)=>`<${forma} fill="${color}"/><${forma} fill="url(#luz)"/>`;
 const bola=(x,y,r,c)=>vol(`circle cx="${x}" cy="${y}" r="${r}"`,c);
-
-// --- Pendiente recortado de la foto, colgado de un gancho dibujado (el gancho cuelga del punto 83,20) ---
+const hoja=(x,y,a,b,g,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${g} ${x} ${y})" fill="${c}"/>`;
+const anilla=(x,y,e)=>`<ellipse cx="${x}" cy="${y}" rx="${3.6/e}" ry="${10/e}" fill="none" stroke="url(#oro)" stroke-width="${3/e}"/>`;
+const reves=(x,dentro)=>`<g transform="translate(${2*x} 0) scale(-1 1)">${dentro}</g>`;
+// churro: un cordón de pasta en relieve
+const churro=(d,g,c,sombra)=>`<path d="${d}" fill="none" stroke="${sombra}" stroke-width="${g}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${g*.8}"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="${g*.15}" transform="translate(${-g*.14} ${-g*.1})"/>`;
+const espiral=(x,y,R,vueltas,giro)=>{
+ const g=R/(vueltas+.5),p=[],borde=ovalo(x,y,R-g*.46);
+ for(let t=0;t<=vueltas;t+=1/16){const a=(t+giro)*2*Math.PI,r=g*.12+(R-g*.58)*t/vueltas;p.push((x+r*Math.cos(a)).toFixed(2)+','+(y+r*Math.sin(a)).toFixed(2))}
+ const d=curva(p.join(' '),false);
+ return mancha(ovalo(x,y,R),'#a8180f')+trazo(borde,'#e8402f',g*.84)+trazo(borde,'#ff9a8a',g*.13,`transform="translate(${-g*.16} ${-g*.16})" opacity=".7"`)+trazo(d,'#e8402f',g*.84)+trazo(d,'#ff9a8a',g*.15,`transform="translate(${-g*.16} ${-g*.16})"`)+mancha(ovalo(x,y,R),'url(#luz)','opacity=".55"');
+};
 const gancho='<path d="M100 74V37A17 17 0 0 0 66 37V68" fill="none" stroke="#b98423" stroke-width="4.5" stroke-linecap="round"/><path d="M98.500 60V37A15.500 15.500 0 0 0 72 27" fill="none" stroke="#f3d58a" stroke-width="1.400"/><circle cx="100" cy="80" r="6" fill="none" stroke="url(#oro)" stroke-width="3"/>';
-const K=.55;
-const colgado=([src,w,h,x,y])=>`<image href="${src}" x="${100-x*K}" y="${86-y*K}" width="${w*K}" height="${h*K}"/>${gancho}`;
 
-/* COLECCIÓN. Cada par lleva su foto en `foto`. `color` es el grupo del filtro.
-   `recorte` es opcional: un pendiente suelto con fondo transparente, para la portada y el perfil.
-   Orden: [archivo, ancho, alto, y dónde está el agujero del gancho (x, y)], en píxeles. */
+/* COLECCIÓN. Cada par está dibujado a partir de su foto.
+   color: grupo del filtro.  hueco: punto del que cuelga.  e: escala (la misma proporción real en todos).
+   dibujo(v): v=0 el izquierdo, v=1 el derecho, porque los dos de un par no son idénticos. */
 const piezas=[
- {nombre:'Ágata fucsia',color:'Rojos y rosas',foto:'fotos/agata.jpg',texto:'Dos piezas ovaladas con capas de fucsia, malva y rosa.',
-  recorte:['fotos/agata-recorte.webp',264,586,119,25]},
- {nombre:'Olas',color:'Azules y verdes',foto:'fotos/olas.jpg',texto:'Una onda larga, mitad turquesa y mitad violeta.',
-  recorte:['fotos/olas-recorte.webp',256,663,76,17]},
- {nombre:'Sol',color:'Naranjas y claros',foto:'fotos/sol.jpg',texto:'Un sol rojo con rayos en relieve sobre un arco claro.',
-  recorte:['fotos/sol-recorte.webp',293,527,152,14]},
- {nombre:'Óvalo turquesa',color:'Azules y verdes',foto:'fotos/oval.jpg',texto:'Veteado en turquesa y blanco, con un hueco redondo.',
-  recorte:['fotos/oval-recorte.webp',256,495,136,10]},
- {nombre:'Espirales',color:'Rojos y rosas',foto:'fotos/espiral.jpg',texto:'Tres espirales rojas que bajan de menor a mayor.',
-  recorte:['fotos/espiral-recorte.webp',228,468,106,27]},
- {nombre:'Arcoíris azul',color:'Azules y verdes',foto:'fotos/arco.jpg',texto:'Arcos en relieve, del azul marino al turquesa.',
-  recorte:['fotos/arco-recorte.webp',221,453,148,15]},
- {nombre:'Tres círculos',color:'Morados',foto:'fotos/tres.jpg',texto:'Melocotón, morado con una espiga marcada y verde.',
-  recorte:['fotos/tres-recorte.webp',200,587,92,17]},
- {nombre:'Arcoíris',color:'Rojos y rosas',foto:'fotos/iris.jpg',texto:'Arcos en relieve en rojo, naranja y amarillo.',
-  recorte:['fotos/iris-recorte.webp',262,385,187,17]},
- {nombre:'Flor y hojas',color:'Naranjas y claros',foto:'fotos/flor.jpg',texto:'Un óvalo abierto con una flor naranja y hojas verdes.'},
- {nombre:'Hoja frambuesa',color:'Morados',foto:'fotos/hoja.jpg',texto:'Una hoja ondulada con toques azules y amarillos.',
-  recorte:['fotos/hoja-recorte.webp',245,475,95,25]},
- {nombre:'Rombos rojos',color:'Rojos y rosas',foto:'fotos/rombo.jpg',texto:'Un rombo dorado sobre otro rojo más grande.'},
- {nombre:'Trenza',color:'Naranjas y claros',foto:'fotos/trenza.jpg',texto:'Trenzas naranjas en relieve que cubren toda la pieza.'},
- {nombre:'Hexágono',color:'Morados',foto:'fotos/hexagono.jpg',texto:'Un hexágono abierto en azul y lila.'},
- {nombre:'Aros rosas',color:'Rojos y rosas',foto:'fotos/aros.jpg',texto:'Un disco veteado en rosa con el hueco arriba.'},
- {nombre:'Lunares',color:'Naranjas y claros',foto:'fotos/puntos.jpg',texto:'Media pieza blanca con lunares negros sobre naranja.'},
- {nombre:'Blanco y dorado',color:'Naranjas y claros',foto:'fotos/nata.jpg',texto:'Blanco y marrón claro, con una franja dorada en medio.'}
+ {nombre:'Ágata fucsia',color:'Rojos y rosas',texto:'Dos piezas ovaladas con capas de fucsia, malva y rosa.',hueco:[26.5,9],e:3.3,
+  dibujo:v=>{const d=pasta(curva('22,8.5 28,7.8 33,12 35,20 34,28 30,33 25,33.5 20,29 17.3,21 18,13'),'#ee3f7d',mancha(curva('23,4! 24,14 28,24 27,38! 40,38! 40,4!'),'#e3a5d0'))
+   +pasta(curva('15,41 20,36.5 27,34.5 33,35.3 38,39 42,47 45.5,56 48.7,65 49,74 47,85 43,96 38,102.5 32,104 25,102.5 17,98 11,90 7.5,80 6.2,68 7,57 10,48'),'#dc2058',
+    mancha(curva('25,43 30,42.5 35,48 37,56 40,65 40.5,73 44.5,75 43,83 38,90 34,96 30.5,96.5 28,91 22,86 18,78 18,70 19,60 21,50'),'#b48ab8')
+    +mancha(curva('28,54 32,54 35,60 37.5,68 37.5,75 34,80 30,81 27,75 25.5,67 26,59'),'#e27db0','stroke="#8d5b85" stroke-width="1"'))+anilla(27.5,34.5,3.3);
+   return v?reves(26.5,d):d}},
+ {nombre:'Olas',color:'Azules y verdes',texto:'Una onda larga, mitad turquesa y mitad violeta.',hueco:[21,10.5],e:3.3,
+  dibujo:v=>{const [a,b]=v?['#4f58cc','#12a094']:['#12a9a3','#4f58cc'],l='13,20.5 20,21 28,24 36,30 40.5,38 40,48 36,56 30,64 24,72 17,78 13.5,84 14.5,91 20,98 28,104 35,110 41,121';
+   return pasta(curva('14.5,9! 20,9.5 28,12 36,16 43,21.5 48,29 50.5,38 49.5,48 45.5,59 39.5,68 32,77 26,83.5 23,88 26,93 33,99 40,105 44.5,111 48,118.8! 29.5,118.8! 26,117 19,107 12,97.5 9,88 9.5,79 13,70 19,61.5 26,55.5 29.5,51 28,45 24.5,37 18.5,31.3 11,27.5! 12,20'),a,
+    mancha(curva('0,20! '+l+'! 70,125! 70,0! 0,0!'),b)+trazo(curva('5,20.5 '+l,false),'#8fdde0',.9,'opacity=".8"'))}},
+ {nombre:'Sol',color:'Naranjas y claros',texto:'Un sol rojo con rayos en relieve sobre un arco claro.',hueco:[29,8],e:3.3,
+  dibujo:v=>{const oro='#e0a02f',rojo='#b23c26',rayo=(p,c)=>trazo(curva(p,false),'#8a4a2a',2.1,'opacity=".35" transform="translate(-.4 .4)"')+trazo(curva(p,false),c,1.7);
+   const d=pasta(curva('24,7.3 30,6.3 36,7.6 39.3,12 39.8,19 38.6,26 35,30 29,31 24,30.5 20.8,26.5 20,19 20.7,12'),'#c8412f')
+   +pasta(curva('4.7,92! 4.5,75 4.5,56 6,47 11,39.5 18,35 26,33.5 35,33.8 44,37 49.5,43 51.8,51 51.5,65 50.6,91!'),'#f6c7a6',
+    rayo('7,53 14,63 19,70 21.5,77',oro)+rayo('4,66 10,70 15,76 20,82',rojo)+rayo('28.5,50 27,57 28,65 27.5,76',rojo)+rayo('41,49 38,58 34,66 31,74',oro)+rayo('51,62.5 45,67 40,73 35,78',rojo)+rayo('52,71 44,76 37,81',oro)+rayo('4,83 13,84 20,85.5',oro)
+    +pasta(curva('20,93! 20,84 24,78.5 29,77.5 34,80 35.6,86 35.6,93!'),'#cf4230'))+anilla(27,33,3.3)+anilla(31,33,3.3);
+   return v?reves(29,d):d}},
+ {nombre:'Óvalo turquesa',color:'Azules y verdes',texto:'Veteado en turquesa y blanco, con un hueco redondo.',hueco:[27.5,10],e:3.3,
+  dibujo:v=>{const b='#e4f7f4',c='#7ddad6';
+   const vetas=mancha(curva('9,40 18,36 30,37.5 28,40 18,42 13,49 5,53 5,46'),b)+mancha(curva('5,55 11,53 14,57 20,63 14,62 6,60'),c)+mancha(curva('9,65 15,63 17,72 16,81 11,78 8,71'),b)+mancha(curva('33,35 40,37 44,45 41,51 37,45'),b)+mancha(curva('29,67 36,64 33,69 34,75 28,74 26,70'),b)+mancha(curva('23,82 28,78 33,83 36,90 28,92 20,88'),b)+mancha(curva('41,69 47,66 46,77 38,79 40,74'),c)+mancha(curva('8,84 14,79 21,83 20,92 10,92'),c)+mancha(curva('17,65 23,64 25,72 22,78 18,73'),c,'opacity=".7"')+mancha(curva('43,53 49,50 48,62 43,60'),b)+mancha(curva('37,83 44,79 42,88 36,89'),b)
+    +trazo(curva('19,64 21,72 19,80 22,85',false),c,1.6)+trazo(curva('24,66 25,73 30,78 38,76',false),b,1.3)+trazo(curva('8,45 14,43 20,39',false),'#07736e',1.2)+trazo(curva('38,55 41,62 37,68',false),'#07736e',1.5)+trazo(curva('12,82 17,86 16,91',false),'#07736e',1.4);
+   const d=pasta(curva('17,11.5 25,9 32,10.5 36,17 34,24 27,27.5 19,26 14.5,19'),'#1a978b',mancha(curva('15,17 21,15 25,21 20,28 14,25'),c,'opacity=".6"')+trazo(curva('24,13 28,18 36,18',false),'#0b6660',1.6))
+   +pasta(curva('14,33.7 22,32 31,32 38,34.5 43,40 46,49 47.3,59 46.8,69 45,79 42,85 36,89 28,90.3 20,89.4 13,85.5 9,79 7,69 6,58 6.5,47 9,38.5')+ovalo(24,51.5,9.6),'#10a89f',v?reves(26.5,vetas):vetas)
+   +trazo(ovalo(24,51.5,9.6),'#0a5f5b',.9,'opacity=".55"')+anilla(26,30.5,3.3);
+   return d}},
+ {nombre:'Espirales',color:'Rojos y rosas',texto:'Tres espirales rojas que bajan de menor a mayor.',hueco:[24.5,9],e:3.3,
+  dibujo:v=>espiral(25.8,64.8,18.6,3,v?.1:.6)+espiral(v?27:29,35,12.8,2.2,v?.35:.1)+espiral(24.3,16.2,8.8,1.5,v?.7:.4)},
+ {nombre:'Arcoíris azul',color:'Azules y verdes',texto:'Arcos en relieve, del azul marino al turquesa.',hueco:[27,9.5],e:3.3,
+  dibujo:v=>{const d=churro(curva('8.6,83 8,70 8.5,52 12,41 18,35 25,33.7 32,36 37.5,43 39.3,55 37,68 35.3,83',false),5,'#2a3aa8','#131c5c')+churro(curva('13,83 12.4,70 12.8,54 16,44.500 21,39.5 25,38.4 30,40.5 33.7,47 34.8,56 32.7,68 31,83',false),4.8,'#3044bd','#131c5c')+churro(curva('17,83 16.5,70 16.9,56 19,48.500 22,44 25,43 28,45 30.4,51 30.8,58 29,68 27.4,83',false),4,'#2b62b4','#12305f')+churro(curva('20.4,83 20,70 20.2,59 21.6,51 24.6,48 27,51.5 27.2,60 26,70 24.5,83',false),3,'#25b5c2','#0c6672');
+   return pasta(ovalo(27,18.4,9.4),'#3459bd')+`<g transform="${v?'rotate(-3 25 34)':''}">${d}</g>`+anilla(26,30,3.3)}},
+ {nombre:'Tres círculos',color:'Morados',texto:'Melocotón, morado con una espiga marcada y verde.',hueco:[25,8],e:3.3,
+  dibujo:v=>{const espiga=trazo(curva('26,43 25,52 22,64',false),'#a08be0',.8)+[46,49.5,53,56.5].map(y=>trazo(`M${25.8-(y-46)*.2} ${y+4}l-5.500 -4.500M${25.8-(y-46)*.2} ${y+4}l6.500 -4`,'#a08be0',.8)).join('');
+   return pasta(curva(v?'25,7 33,9 38.5,16 39,26 34,34 25,36.5 16,33 12,24 13,14 18,8.5':'22,7 30,9 37,16 39.5,26 37,34 30,37 22,34.5 15.5,27 13,18 15,10'),'#f0a97d')
+   +pasta(ovalo(25,53.8,13.6,15.6),'#5a37a8',v?`<g transform="rotate(14 25 54)">${espiga}</g>`:espiga)
+   +pasta(ovalo(24.5,87,16,16.4),'#0c8f7b',Array.from({length:18},(_,i)=>{const a=(i*20+5)*Math.PI/180;return `<path d="M${24.5+7*Math.cos(a)} ${87+7*Math.sin(a)}L${24.5+13.5*Math.cos(a)} ${87+13.5*Math.sin(a)}" stroke="#056152" stroke-width=".8" stroke-linecap="round" opacity=".55"/>`}).join(''))
+   +anilla(24.5,37.5,3.3)+anilla(24.5,70,3.3)}},
+ {nombre:'Arcoíris',color:'Rojos y rosas',texto:'Arcos en relieve en rojo, naranja y amarillo.',hueco:[33.5,7.5],e:3.3,
+  dibujo:v=>pasta(ovalo(33.8,15,v?10.4:9.8,9),'#d8404c')+`<g transform="${v?'rotate(3 33 28)':''}">`+churro(curva('8,68 8,56 10,44 16,34 26,30.3 35,31.5 41,39 43.4,50 43.2,68',false),7,'#d23341','#8c1826')+churro(curva('13.6,68 13.6,57 15.700,46.5 20.5,39 27.5,35.8 33.3,37.2 37.4,43.5 38.6,54 38.2,68',false),4.8,'#ec8a35','#b3501c')+churro(curva('17.8,68 17.8,58 20,49 24,42.8 28.8,40.4 32.4,42 34.700,48 35,58 34.5,68',false),4.2,'#f6c24a','#c28420')+churro(curva('21.6,68 21.8,59 23.8,50.500 27,45.6 29.4,45.6 31,51 31.4,60 31,68',false),3.8,'#f8eca6','#c9ac55')+'</g>'+anilla(32,26.5,3.3)},
+ {nombre:'Flor y hojas',color:'Naranjas y claros',texto:'Un óvalo abierto con una flor naranja y hojas verdes.',hueco:[172,222],e:.59,
+  dibujo:v=>{const f=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">`+[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a+12})">${vol('path d="M0 0C-20 -14 -16 -42 0 -54C16 -42 20 -14 0 0Z"','#f9a63f')}</g>`).join('')+'<circle r="9" fill="#d9731c"/></g>';
+   const h=(x,y,g,k=1)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${k})"><path d="M-30 0C-14 -19 14 -17 30 0C14 17 -14 19 -30 0Z" fill="#1f6547"/><path d="M-22 0H22" stroke="#5fa583" stroke-width="3" stroke-linecap="round"/></g>`;
+   const d=pasta(curva('174,212 235,222 280,275 288,360 280,470 250,535 185,560 110,545 60,490 46,400 62,300 110,235')+ovalo(168,397,52,78),'#f6bb93')+trazo(ovalo(168,397,52,78),'#b06a44',4,'opacity=".4"')
+   +trazo(curva('110,505 78,460 74,385',false),'#3d6b3c',5)+trazo(curva('185,500 228,440 262,345',false),'#6b7a35',5)
+   +h(66,410,28)+h(92,392,-75,.8)+h(80,458,30)+h(104,474,75,.8)+h(250,412,-32)+h(224,448,-75,.8)+h(232,478,-12)+f(140,515,1)+f(200,522,.55);
+   return v?reves(172,d):d}},
+ {nombre:'Hoja frambuesa',color:'Morados',texto:'Una hoja ondulada con toques azules y amarillos.',hueco:[20.5,8.5],e:3.3,
+  dibujo:v=>pasta(ovalo(20.5,17.8,10.6,11.2),'#a92c72')+pasta(curva('20,31 24,30 28.5,32 35,38.5 41,46 45.3,53.5 45,58.5 41,60.5 39.3,62! 41.500,67 40.5,72 37,75.3 32.6,75! 32.2,78 30.5,82.5 26.5,84.7 22.5,83 20.5,79 19.3,75! 15,75 11.3,71.5 11,67 11.8,61.500! 7.5,60.5 5.5,56 7,50.5 11,44.5 15,37.5'),'#a92c72',
+   mancha(curva('28,36 34,46 30,58 24,50'),'#c94a90','opacity=".55"')+mancha(curva('10,52 16,46 17,55 11,59'),'#c94a90','opacity=".55"')+(!v?mancha(curva('6,54 11,55 16,63 20,74 17,76 11,68'),'#4f97dc')+mancha(curva('34,60 38,55 45,56 44,61 38,64'),'#f0ab45')+mancha(curva('19,34 26,33 24,36'),'#f0ab45'):mancha(ovalo(19,62,2.6,4.3),'#5f86cf')+mancha(ovalo(27.5,74.5,1.9,5.6),'#f0ab45')+mancha(ovalo(28.5,44,1.6,3.4),'#d98258')))+anilla(21.5,30.5,3.3)},
+ {nombre:'Rombos rojos',color:'Rojos y rosas',texto:'Un rombo dorado sobre otro rojo más grande.',hueco:[198,216],e:.572,
+  dibujo:v=>{const rombo=p=>curva(p.split(' ').map(t=>t+'!').join(' '));
+   const d=pasta(rombo('190,206 206,206 328,400 328,416 202,612 188,612 64,418 64,402'),'#d32a34')
+   +mancha(rombo('200,226 292,338 238,484 128,372'),'#5e0f17','opacity=".45"')
+   +pasta(rombo('200,216 288,328 236,472 130,362'),'#c99c3a',['160,330 185,300 215,310 240,280','150,370 190,350 210,370 260,340','185,250 200,280 190,300','205,310 200,350 225,400 215,450','170,400 200,390 240,400 262,390','235,290 245,330 235,360 250,400'].map(p=>trazo(curva(p,false),'#76541a',3.5,'opacity=".7"')+trazo(curva(p,false),'#f8e3a0',3,'transform="translate(-4 -4)"')).join(''))
+   +trazo('M286 330L236 470','#fbeab4',5);
+   return v?`<g transform="rotate(4 198 216)">${d}</g>`:d}},
+ {nombre:'Trenza',color:'Naranjas y claros',texto:'Trenzas naranjas en relieve que cubren toda la pieza.',hueco:[190,186],e:.59,
+  dibujo:v=>{const s='#a4531b',fila=(y,k)=>Array.from({length:9},(_,i)=>{const x=62+i*36+(v?14:0);return [[-1,38],[1,-38]].map(([l,g])=>`<g transform="translate(${x} ${y+l*21*k}) rotate(${g})"><ellipse rx="34" ry="${13*k}" fill="#f3a457" stroke="${s}" stroke-width="3.500"/><path d="M-20 -4H14" stroke="#ffd6a3" stroke-width="3.500" stroke-linecap="round"/></g>`).join('')}).join('');
+   const cuerda=y=>trazo(`M80 ${y+6}Q210 ${y-8} 340 ${y}`,s,19)+trazo(`M80 ${y+6}Q210 ${y-8} 340 ${y}`,'#f09a4a',13);
+   return pasta(ovalo(184,234,54,53),'#f2a057')+pasta(curva('140,297 200,290 270,295 315,335 328,420 322,530 280,592 205,606 135,590 98,535 90,430 102,335'),'#d9792b',fila(396,1)+fila(507,1)+fila(596,.8)+cuerda(330)+cuerda(452)+cuerda(560)+cuerda(306))+anilla(196,290,.59)}},
+ {nombre:'Hexágono',color:'Morados',texto:'Un hexágono abierto en azul y lila.',hueco:[196,190],e:.6375,
+  dibujo:v=>{const a='#55b2e4';
+   return pasta(curva('140,215 165,180 215,178 250,200 254,262 215,294 165,290 138,255'),'#a884cf',mancha(curva(v?'215,170! 260,190! 260,300! 200,300! 235,240':'172,160! 222,160! 218,310! 165,310! 176,240'),a))
+   +pasta(curva('106,311! 116,304! 260,308! 270,316! 339,436! 338,448! 272,572! 262,579! 124,577! 114,571! 44,452! 44,440!')+'M152 383L220 383L252 440L219 497L151 497L118 440Z','#bd8ad2',
+    v?mancha(curva('30,430 90,400 122,440 135,500 170,520 130,560 80,530'),a)+mancha(curva('250,430 290,390 345,440 310,500 270,480'),a)+mancha(curva('200,520 240,510 285,540 260,600 190,590'),a)
+     :mancha(curva('20,445! 106,290! 200,300 188,375 140,395 112,470 88,530!'),a)+mancha(curva('200,498 240,480 270,520 290,560 262,600 205,590'),a))
+   +trazo('M152 383L220 383L252 440L219 497L151 497L118 440Z','#5b4a86',4,'opacity=".45"')+anilla(192,302,.6375)}},
+ {nombre:'Aros rosas',color:'Rojos y rosas',texto:'Un disco veteado en rosa con el hueco arriba.',hueco:[160,243],e:.619,
+  dibujo:v=>{const o='#dc2f6e',c='#fbd0de',vetas=mancha(curva('205,625 225,560 268,508 310,480 320,560 260,620'),o)+trazo(curva('190,625 212,560 255,503 310,462',false),c,15)+mancha(curva('222,395 262,380 310,440 300,465 245,500 232,455'),'#e5558b')+mancha(curva('40,440 90,392 128,410 118,445 60,480'),c)+trazo(curva('45,500 110,485 160,540 190,610',false),'#e5558b',10)+trazo(curva('60,545 110,535 150,600',false),c,9);
+   return pasta(curva('132,242 155,232 180,248 197,285 191,325 170,350 145,350 125,325 117,285'),'#e0588c',trazo(curva('135,240 165,290 160,355',false),c,9)+trazo(curva('185,250 180,300 190,340',false),o,12))
+   +pasta(ovalo(172,490,124)+ovalo(174,464,47),'#f284ae',v?`<g transform="rotate(118 172 490)">${vetas}</g>`:vetas)+trazo(ovalo(174,464,47),'#9b2354',4,'opacity=".45"')+anilla(163,361,.619)}},
+ {nombre:'Lunares',color:'Naranjas y claros',texto:'Media pieza blanca con lunares negros sobre naranja.',hueco:[156,226],e:.619,
+  dibujo:v=>{const d=pasta(curva('150,226! 230,245 280,300 293,380 265,480 200,560 112,590! 97,572!'),'#f39a45',trazo(curva('200,270 245,340 240,440 180,540',false),'#ffc489',12,'opacity=".6"'))
+   +pasta(curva('166,232! 232,494! 222,503! 150,494 70,446 32,370 45,300 90,255'),'#fbf8f3',[[106,285,20,12,-35],[85,312,10,10,0],[160,300,13,14,0],[122,306,13,11,20],[143,336,13,11,0],[110,338,14,12,0],[46,352,13,14,0],[80,360,15,13,-20],[115,366,12,14,0],[176,350,13,13,0],[149,374,16,13,-10],[92,388,9,8,0],[62,393,10,10,0],[122,408,17,15,0],[174,408,12,13,0],[45,414,8,11,0],[76,425,11,12,0],[106,449,21,20,0],[191,446,16,18,0],[155,479,18,17,0],[208,486,16,14,0],[138,262,10,9,0]].map(p=>hoja(...p,'#23232e')).join(''));
+   return v?reves(156,d):d}},
+ {nombre:'Blanco y dorado',color:'Naranjas y claros',texto:'Blanco y marrón claro, con una franja dorada en medio.',hueco:[165,151],e:.581,
+  dibujo:v=>{const b='#fbf6f3',m='#bb8d79',d=pasta(curva('122,215 128,170 152,142 185,150 216,200 215,250 185,280 150,275 130,245'),m,mancha(curva('90,222! 150,232 230,240! 230,300! 90,300!'),b))
+   +pasta(curva('150,292 200,286 260,300 293,360 298,450 285,540 240,582 180,592 120,580 88,520 85,420 100,340'),m,
+    mancha(curva('60,300! 105,325! 135,400 170,440 215,490 235,550! 300,530! 300,620! 60,620!'),b)
+    +mancha(curva('98,322! 130,300 165,320 190,360 204,420 238,470 290,496! 284,536! 228,552! 220,512 196,496 184,462 158,452 150,415 128,398 124,360'),'#c0922c')
+    +[[140,330],[158,350],[150,372],[172,380],[168,405],[186,425],[180,446],[206,452],[214,478],[236,492],[240,520],[258,510],[262,530]].map(([x,y],i)=>hoja(x,y,10,5,i*47,i%3?'#f0d27c':'#8c6514')).join(''))+anilla(172,287,.581);
+   return v?reves(165,d):d}}
 ];
 const COLORES=['Rojos y rosas','Naranjas y claros','Azules y verdes','Morados'];
 const pieza=n=>piezas.find(p=>p.nombre===n);
+for(const p of piezas)p.lados=[0,1].map(v=>`<g transform="translate(100 86) scale(${p.e}) translate(${-p.hueco[0]} ${-p.hueco[1]})">${p.dibujo(v)}</g>${gancho}`);
+$('moldes').innerHTML=moldes.map((d,i)=>`<clipPath id="molde${i}"><path d="${d}" clip-rule="evenodd"/></clipPath>`).join('');
 
-const uno=p=>`<g class="cuelga">${colgado(p.recorte)}</g>`;
-const foto=(p,carga='')=>`<img src="${p.foto}" width="704" height="640" ${carga} alt="Par de pendientes ${p.nombre}. ${p.texto}">`;
+const uno=(p,v=0)=>`<g class="cuelga">${p.lados[v]}</g>`;
+const par=p=>`<svg class="pieza" viewBox="-40 0 520 450" aria-hidden="true"><g transform="translate(22 0)">${uno(p)}</g><g transform="translate(218 0)">${uno(p,1)}</g></svg>`;
 
 // --- Portada: pendientes colgados que se balancean al pasar por encima ---
 // nombre, tamaño, posición en pantalla ancha y en móvil (sin posición de móvil, ahí no sale)
-const colgados=[['Arcoíris',.8,'4%','3%'],['Hoja frambuesa',.8,'17%'],['Espirales',.8,'30%','32%'],['Olas',.86,'46%'],['Ágata fucsia',.86,'60%','60%'],['Óvalo turquesa',.86,'73.5%'],['Arcoíris azul',.86,'86%']];
+const colgados=[['Arcoíris',.8,'4%','3%'],['Hoja frambuesa',.8,'17%'],['Espirales',.8,'30%','29%'],['Olas',.86,'46%'],['Ágata fucsia',.86,'59.5%','58%'],['Óvalo turquesa',.86,'73%'],['Arcoíris azul',.86,'85.5%']];
 $('percha').innerHTML=colgados.map(([n,e,x,xm])=>`<svg class="pieza${xm?'':' extra'}" viewBox="0 0 200 420" style="--e:${e};--x:${x};--xm:${xm||0}" aria-hidden="true">${uno(pieza(n))}</svg>`).join('');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const p=[...$('percha').children].map((svg,i)=>({svg,g:svg.firstElementChild,a:[5,-4,6,-5,4,-6,5][i],v:0,k:30/(.6+colgados[i][1])}));
@@ -229,14 +320,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 // --- Colección y filtros ---
 let filtro='Todos';
 const visibles=()=>piezas.filter(p=>filtro==='Todos'||p.color===filtro);
-const pintaLista=()=>{$('lista').innerHTML=visibles().map(p=>`<li><button data-i="${piezas.indexOf(p)}" aria-label="Ver ${p.nombre} en grande">${foto(p,'loading="lazy"')}<strong>${p.nombre}</strong></button></li>`).join('')};
+const pintaLista=()=>{$('lista').innerHTML=visibles().map(p=>`<li><div class="barra"></div><button data-i="${piezas.indexOf(p)}" aria-label="Ver ${p.nombre} en grande">${par(p)}<strong>${p.nombre}</strong></button></li>`).join('')};
 $('filtros').innerHTML=['Todos',...COLORES].map(t=>`<button aria-pressed="${t===filtro}">${t}</button>`).join('');
 $('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.textContent;for(const x of $('filtros').children)x.setAttribute('aria-pressed',x===b);pintaLista()});
 pintaLista();
 
 // --- Ficha en grande ---
 let abierta=0;
-const pintaFicha=()=>{const p=piezas[abierta];$('f-vista').innerHTML=foto(p);$('f-nombre').textContent=p.nombre;$('f-texto').textContent=p.texto};
+const pintaFicha=()=>{const p=piezas[abierta];$('f-vista').innerHTML='<div class="barra" style="margin-inline:-10px"></div>'+par(p);$('f-nombre').textContent=p.nombre;$('f-texto').textContent=p.texto};
 const mueve=n=>{const v=visibles();abierta=piezas.indexOf(v[(v.indexOf(piezas[abierta])+n+v.length)%v.length]);pintaFicha()};
 $('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;abierta=+b.dataset.i;pintaFicha();$('ficha').showModal()});
 $('f-cerrar').onclick=()=>$('ficha').close();
@@ -257,7 +348,7 @@ const perfil=`
  <path d="M400 96C520 110 640 190 676 540M470 60C620 90 740 220 716 520M560 20C720 80 800 240 764 470" fill="none" stroke="#b52c1b" stroke-width="5" stroke-linecap="round"/>
  <path d="M448 330C430 262 462 226 504 228C552 230 566 282 548 330C538 358 524 366 518 392C512 420 494 434 476 426C456 418 456 380 448 330Z" fill="#f4b4c6"/>
  <path d="M464 312C452 268 476 246 504 248C536 250 544 284 530 318C520 342 506 348 502 374M484 330C478 298 490 280 506 284C518 290 512 310 500 322" fill="none" stroke="#c96a88" stroke-width="6" stroke-linecap="round"/>`;
-const probar=piezas.filter(p=>p.recorte);
+const probar=['Ágata fucsia','Olas','Sol','Lunares','Espirales','Flor y hojas'].map(pieza);
 let puesto=0;
 const pintaPuesto=()=>{
  const p=probar[puesto],e=ESCALA;
@@ -266,9 +357,12 @@ const pintaPuesto=()=>{
  $('actual').textContent=p.nombre;
  for(const b of $('probador').children)b.setAttribute('aria-pressed',+b.dataset.i===puesto);
 };
-$('probador').innerHTML=probar.map((p,i)=>`<button data-i="${i}"><img src="${p.recorte[0]}" width="${p.recorte[1]}" height="${p.recorte[2]}" alt="">${p.nombre}</button>`).join('');
+$('probador').innerHTML=probar.map((p,i)=>`<button data-i="${i}"><svg viewBox="0 0 200 450" aria-hidden="true">${p.lados[0]}</svg>${p.nombre}</button>`).join('');
 $('probador').addEventListener('click',e=>{const b=e.target.closest('button');if(b){puesto=+b.dataset.i;pintaPuesto()}});
 pintaPuesto();
+
+// --- Detalle: los dos pendientes de un par, muy ampliados ---
+$('gemelos').innerHTML=`<svg class="pieza" viewBox="0 0 400 300" role="img" aria-label="El par Flor y hojas muy ampliado: las hojas y la flor no caen igual en los dos">${pieza('Flor y hojas').lados[0]}<g transform="translate(190 14) rotate(3 100 20)">${pieza('Flor y hojas').lados[1]}</g></svg>`;
 
 // --- Mesa de trabajo ---
 $('mesa').innerHTML=`<rect width="760" height="540" rx="28" fill="#74203f"/>
@@ -277,7 +371,7 @@ $('mesa').innerHTML=`<rect width="760" height="540" rx="28" fill="#74203f"/>
   <path d="M-16 -14C-54 40 -62 130 -44 214C-40 230 -20 228 -20 212C-30 130 -20 60 12 10Z" fill="#2c49c8"/><path d="M16 -14C54 40 62 130 44 214C40 230 20 228 20 212C30 130 20 60 -12 10Z" fill="#2c49c8"/>
   <path d="M-36 40C-48 90 -50 150 -40 206M36 40C48 90 50 150 40 206" fill="none" stroke="#7f95ee" stroke-width="4" stroke-linecap="round"/>
   <circle r="27" cy="-14" fill="#b4b8c5"/><circle r="8" cy="-14" fill="#6f7485"/></g></g>
- <g class="pieza"><g transform="translate(590 40) rotate(14) scale(.95)"><g transform="translate(-100 0)">${colgado(pieza('Tres círculos').recorte)}</g></g></g>
+ <g class="pieza"><g transform="translate(590 30) rotate(14) scale(.95) translate(-100 0)">${pieza('Tres círculos').lados[0]}</g></g>
  <g class="pieza">${bola(80,90,34,C.maiz)}${bola(150,62,20,C.rosa)}${bola(74,164,16,C.tomate)}${bola(420,440,38,C.rosa)}${bola(500,476,22,C.maiz)}${bola(372,494,14,C.cielo)}${vol('path d="M600 500A66 66 0 0 1 732 500Z"',C.cielo)}</g>
  <g class="pieza" fill="none" stroke="#e9c069" stroke-width="5" stroke-linecap="round">${[[345,70,20],[405,120,-35],[440,58,70],[80,440,-15],[140,480,40]].map(([x,y,g])=>`<path transform="translate(${x} ${y}) rotate(${g})" d="M17 32V0A17 17 0 0 0 -17 0V28"/>`).join('')}<circle cx="70" cy="370" r="10"/><circle cx="104" cy="352" r="10"/><circle cx="84" cy="400" r="7"/></g>`;
 }
