@@ -4,12 +4,12 @@ Página para enseñar pendientes hechos a mano. De momento es solo un escaparate
 
 ## Cómo verla
 
-Descarga `index.html` y ábrelo con doble clic en cualquier navegador. No hay que instalar nada.
+Descarga todo el proyecto (botón verde Code, Download ZIP), descomprímelo y abre `index.html` con doble clic. La carpeta `fotos` tiene que estar al lado. No hay que instalar nada.
 
 ## Qué falta
 
-Los modelos, nombres y medidas son inventados, de muestra. Faltan las fotos reales, el nombre de la marca y una forma de contacto.
+Los pendientes son reales, recortados de una foto de toda la colección. Los nombres son provisionales y describen lo que se ve. Faltan los nombres definitivos, las medidas, los materiales, fotos de cada par con más detalle, el nombre de la marca y una forma de contacto.
 
-## Cómo poner los pendientes reales
+## Cómo añadir o cambiar un par
 
-En `index.html`, busca la lista `piezas`. Cada pendiente tiene su nombre, tipo, largo y texto. Para usar una foto en lugar del dibujo, guárdala en una carpeta `fotos` y escribe su ruta en `foto`, por ejemplo `foto:'fotos/marea.jpg'`.
+Guarda su foto en la carpeta `fotos` (mejor apaisada, 704 x 640 o más grande con la misma forma). En `index.html`, busca la lista `piezas` y copia o cambia una línea: nombre, color (el grupo del filtro), foto y texto. `recorte` es opcional y solo hace falta para que el par salga en la portada o en el perfil.
